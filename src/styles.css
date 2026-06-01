@@ -1,0 +1,95 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-soft: var(--forest-soft);
+  --color-cream: var(--cream);
+  --color-earth: var(--earth);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Lato", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette */
+  --forest: oklch(0.36 0.06 152);          /* #1a3d2b deep forest */
+  --forest-deep: oklch(0.24 0.05 152);     /* #0f2419 footer */
+  --forest-soft: oklch(0.46 0.07 152);     /* lighter forest border */
+  --cream: oklch(0.96 0.018 85);           /* #f5f0e8 parchment */
+  --earth: oklch(0.42 0.07 55);            /* #6b4226 brown */
+  --gold: oklch(0.76 0.13 85);             /* #c9a84c gold */
+  --gold-soft: oklch(0.84 0.10 85);
+
+  --background: var(--cream);
+  --foreground: oklch(0.18 0.02 152);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 152);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 152);
+  --primary: var(--forest);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(0.92 0.02 85);
+  --secondary-foreground: var(--forest);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 152);
+  --accent: var(--gold);
+  --accent-foreground: oklch(0.18 0.02 152);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.86 0.02 85);
+  --input: oklch(0.86 0.02 85);
+  --ring: var(--forest);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+@layer utilities {
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .botanical-pattern {
+    background-image:
+      radial-gradient(circle at 20% 30%, oklch(0.46 0.07 152 / 0.18) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, oklch(0.46 0.07 152 / 0.12) 0, transparent 45%);
+  }
+}
